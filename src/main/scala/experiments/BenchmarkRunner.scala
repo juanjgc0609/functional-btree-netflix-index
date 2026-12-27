@@ -26,9 +26,6 @@ object BenchmarkRunner:
 
   private val defaultDataPath = "data/netflix_titles.csv"
 
-  @main def run(): Unit =
-    main(Array.empty)
-
   def main(args: Array[String]): Unit =
     val config = parseArgs(args)
     val rawShows = loadShows(config)

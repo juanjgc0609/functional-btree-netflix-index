@@ -8,7 +8,7 @@ import scala.util.Success
 class NetflixLoaderSpec extends AnyFunSuite with Matchers:
 
   test("Load valid CSV file") {
-    val loader = new NetflixLoader("data/netflix_titles.csv")
+    val loader = new NetflixLoader("src/test/resources/netflix_sample.csv")
     val result = loader.load()
 
     result shouldBe a[Success[_]]
@@ -21,11 +21,13 @@ class NetflixLoaderSpec extends AnyFunSuite with Matchers:
   }
 
   test("Parse CSV line correctly") {
-    val loader = new NetflixLoader("data/netflix_titles.csv")
+    val loader = new NetflixLoader("src/test/resources/netflix_sample.csv")
     val shows = loader.load().get
 
-    shows.head.showId should not be empty
-    shows.head.title should not be empty
+    shows.map(_.showId) shouldBe List("s1", "s2")
+    shows.head.listedIn shouldBe "Documentaries"
+    shows.head.description shouldBe "A sample, with a comma."
+    shows(1).title shouldBe "The \"Quoted\" Show"
   }
 
   test("Validate show data") {
@@ -41,9 +43,10 @@ class NetflixLoaderSpec extends AnyFunSuite with Matchers:
   }
 
   test("Report parsing errors") {
-    val loader = new NetflixLoader("data/netflix_titles.csv")
+    val loader = new NetflixLoader("src/test/resources/netflix_sample.csv")
     loader.load()
 
     val (total, valid, invalid) = loader.statistics
-    total shouldBe (valid + invalid)
+    (total, valid, invalid) shouldBe (3, 2, 1)
+    loader.errors should have size 1
   }

@@ -1,0 +1,4 @@
+show_id,type,title,director,cast,country,date_added,release_year,rating,duration,listed_in,description
+s1,Movie,Sample Movie,Ana Example,"Actor One, Actor Two",Colombia,"September 25, 2021",2020,PG-13,90 min,Documentaries,"A sample, with a comma."
+s2,TV Show,"The ""Quoted"" Show",,Actor Three,Spain,"September 24, 2021",2021,TV-MA,2 Seasons,"International TV Shows, TV Dramas",A sample show.
+s3,Movie,Broken Year,,,,"September 23, 2021",unknown,PG,80 min,Comedies,The release year is not a number.

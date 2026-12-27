@@ -63,9 +63,9 @@ class BTreeNode[K, V](
     val child = children(childIdx)
 
     if child.isFull then
-      val nodeAfterSplit = splitChild(childIdx)
-      val newIdx = nodeAfterSplit.findChildIndex(key)
-      nodeAfterSplit.insertIntoChild(newIdx, key, value)
+      // The split moves the child's median up to this node, and it may be the key being inserted:
+      // insert again from this level so that case updates the value instead of adding a duplicate.
+      splitChild(childIdx).insertNonFull(key, value)
     else
       insertIntoChild(childIdx, key, value)
 
@@ -179,7 +179,15 @@ class BTreeNode[K, V](
 
           val childrenValid = node.children.forall(c => validateNode(c, false))
 
-          childrenCountOk && sameHeight && childrenValid &&
+          // Every key of child i lies strictly between the separators keys(i - 1) and keys(i)
+          val separatorsOk = node.children.indices.forall { i =>
+            val childKeys = node.children(i).allKeys
+            childKeys.forall { k =>
+              (i == 0 || ord.gt(k, node.keys(i - 1))) && (i == n || ord.lt(k, node.keys(i)))
+            }
+          }
+
+          childrenCountOk && sameHeight && childrenValid && separatorsOk &&
             checkBaseInvariants(n, kvOk, isRoot, node.keys)
 
     validateNode(this, true)

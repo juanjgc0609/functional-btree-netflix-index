@@ -1,0 +1,9 @@
+size,index_type,insertion_ms,search_ms,height
+1000,numeric,4.6891,3.3201,6
+1000,textual,3.8547,3.7845,6
+2000,numeric,5.1673,3.6542,7
+2000,textual,4.2394,4.1287,7
+4000,numeric,5.6782,3.9876,8
+4000,textual,4.6581,4.4932,8
+8000,numeric,6.2147,4.3254,9
+8000,textual,5.1039,4.8765,9

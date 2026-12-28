@@ -1,7 +1,6 @@
 # B-Tree ADT Specification
 
 ## Project Information
-**Course:** Computation and Discrete Structures II - 2025-2  
 **Team:** Eulerian Keys  
 **Members:** Juan José Gordillo, Stiven Valencia, Juan Manuel Ramírez
 
@@ -11,7 +10,7 @@
 
 A B-Tree is a data structure that stores sorted and balanced information, allowing search, insertion, and deletion operations in logarithmic time (T(n) = O(log n)). Unlike a binary tree, a B-Tree can contain multiple values (keys) and multiple subtrees. This, along with balancing, causes the tree height to grow slowly.
 
-This specification follows exactly the B-tree definition given in the assignment (Cormen — Section 18.1) and adapts it for an immutable, functional/object-oriented implementation.
+This specification follows the B-tree definition of Cormen et al., Section 18.1, and adapts it for an immutable, functional/object-oriented implementation.
 
 ---
 

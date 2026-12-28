@@ -4,6 +4,6 @@ ThisBuild / scalaVersion := "3.3.6"
 
 lazy val root = (project in file("."))
   .settings(
-    name := "ti2-2025-2-eulerian-keys"
+    name := "immutable-btree-scala"
   )
 libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test

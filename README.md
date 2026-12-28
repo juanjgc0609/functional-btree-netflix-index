@@ -2,8 +2,6 @@
 
 Purely functional B-tree, following the definition in Cormen et al., used to index the Netflix titles dataset by numeric and textual keys and to measure insertion and search times against the theoretical O(log n).
 
-Integrative task 2 of Computación y Estructuras Discretas II, Universidad Icesi, 2025-2.
-
 **Team Eulerian Keys:** Juan José Gordillo, Stiven Valencia, Juan Manuel Ramírez.
 
 ## What it does
@@ -57,7 +55,3 @@ Without the CSV the runner generates synthetic Netflix-like rows. Results go to 
 | Height | h <= log_t((n + 1) / 2) edges | The tree is always balanced |
 
 Here n is the number of keys and t the minimum degree. The measured times and the comparison with O(log n) are in `doc/experimental-report.md`.
-
-## License
-
-Academic work for the course Computación y Estructuras Discretas II, Universidad Icesi.
